@@ -1,0 +1,96 @@
+<div class = "container"id ="containerbox">
+	<div class = "backside">
+		<div class = "white"></div>
+		<div class = "carouselall">
+			<ul class = "rail" id = "cl">
+				<li class = "acarousel"id ="acarousel0">
+					<div class = "minicard">
+						<div class = "header"><div class ="wordclass" id = "wordclass0">Error</div></div>
+						<div class = "content">
+							<div class = "meancontainer">
+							<div>意味</div>
+							<div class = "meaning" id = "raw_meaning">{{Meanings}}</div>
+							</div>
+							<div class = "examcontainer">
+							<div>例文</div>
+							<div class = "example" id = "raw_example">{{ExampleSentences}}</div>
+							</div>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+	<div class = "frontside">
+			<div class = "title">
+				<div class="words">
+					{{Words}}
+				</div>
+					<p class ="pronounce">
+						{{Pronounce}}
+					</p>
+			</div>
+	</div>        
+</div>
+
+<script>
+(() => {
+const meaningText = document.getElementById('raw_meaning').innerText.split("_");
+const exampleText = document.getElementById('raw_example').innerText.split("_");
+const rail_element = document.getElementById('cl');
+arycount = exampleText.length;
+rail_element.style.height =  arycount*0.518*80*0.81+"vmin";
+var sourcecard = document.getElementById('acarousel0');
+document.getElementById('acarousel0').remove()
+
+var myClass = class {
+	constructor(query){
+		for (let i = 0; i < arycount; ++i) {
+			let clonelist = sourcecard.cloneNode(true);
+			const h_wordclass = clonelist.querySelector('.wordclass');
+			const meaning = clonelist.querySelector('.meaning');
+			const example = clonelist.querySelector('.example');
+			meaning.id = "meaning" + i;
+			h_wordclass.id = "wordclass" + i;	
+			example.id = "example" + i;
+			rail_element.appendChild(clonelist);
+			let card = meaningText[i].split("/");
+ 			document.getElementById('example' + i).innerHTML = exampleText[i];
+ 			document.getElementById('wordclass' + i).innerHTML = card[0];
+ 			document.getElementById('meaning' + i).innerHTML = card[1];
+		}
+		this.$elm = document.querySelector(query);
+	}
+	get index() {
+		var index = Math.round(this.$elm.scrollTop / this.$elm.clientHeight);
+    		return index;
+  	}
+	goto(index) {
+		var i = (index + arycount) % arycount;
+		this.$elm.children[0].children[i].scrollIntoView({ behavior: "smooth" });
+	}
+	next() {
+    		this.goto(this.index+1);
+  	}  
+  prev() {
+    		this.goto(this.index-1);
+	}
+}
+var ancarousel = new myClass('.carouselall');
+document.addEventListener('keyup', key_event);
+
+function key_event(f) {
+
+	if(f.code === 'KeyQ'){
+	ancarousel.prev();
+	}
+	if(f.code === 'KeyE'){
+	ancarousel.next();
+	}
+	if(f.code === 'KeyG'){
+	document.getElementById('containerbox').classList.toggle("rotate");
+	}
+	return false; 
+}
+})();
+</script>
